@@ -1,0 +1,41 @@
+meta {
+  name: Stack Vendor Migration Queue Search Suggestions
+  type: graphql
+  seq: 37
+}
+
+docs {
+  ℹ **ADVANCED** — Autocomplete helper that powers search filters in the UI.
+
+  Returns search suggestions for stackVendorMigrationQueueSearch: the same
+  entries and the same predicates.
+  Supported pairs: the pairs of stackVendorMigrationQueueCreate.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query StackVendorMigrationQueueSearchSuggestions($input: SearchSuggestionsInput!, $sourceVendor: StackVendor!, $targetVendor: StackVendor!) {
+    stackVendorMigrationQueueSearchSuggestions(input: $input, sourceVendor: $sourceVendor, targetVendor: $targetVendor) {
+      filteredCount
+      fields {
+        name
+        orderable
+        filterable
+        type
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "input": {},
+    "sourceVendor": "Terraform",
+    "targetVendor": "OpenTofu"
+  }
+}

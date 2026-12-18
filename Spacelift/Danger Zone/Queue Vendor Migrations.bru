@@ -1,0 +1,53 @@
+meta {
+  name: Queue Vendor Migrations
+  type: graphql
+  seq: 34
+}
+
+docs {
+  Queues the vendor migration of every stack that matches the search filter,
+  from sourceVendor to targetVendor. The drain migrates the stacks one by one.
+  The input must have a predicate or a full-text search.
+  Supported pairs: the migrations of stackMigrateVendor.
+
+  When triggerRun is true, the drain triggers a tracked run on each stack
+  after its migration succeeds.
+
+  Stacks that are not eligible for the pair, that are already queued, or that
+  a blueprint deployment manages, are skipped.
+
+  <!-- notes: hand-written, preserved by sync-docs -->
+
+  Send the same `input`, `sourceVendor` and `targetVendor` to
+  **OpenTofu Migration → Search Vendor Migration Eligible Stacks** first: it
+  lists exactly the stacks this request would queue, and queues nothing.
+
+  The API refuses an `input` with neither `predicates` nor `fullTextSearch`, so
+  replace `STACK_SEARCH_HERE` with the search that picks your stacks.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation StackVendorMigrationQueueCreate($input: SearchInput!, $sourceVendor: StackVendor!, $targetVendor: StackVendor!, $triggerRun: Boolean) {
+    stackVendorMigrationQueueCreate(input: $input, sourceVendor: $sourceVendor, targetVendor: $targetVendor, triggerRun: $triggerRun) {
+      queued
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "input": {
+      "first": 50,
+      "fullTextSearch": "STACK_SEARCH_HERE"
+    },
+    "sourceVendor": "Terraform",
+    "targetVendor": "OpenTofu",
+    "triggerRun": false
+  }
+}

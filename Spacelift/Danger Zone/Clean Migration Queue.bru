@@ -5,8 +5,10 @@ meta {
 }
 
 docs {
-  Removes all pending (TO_MIGRATE / TO_ROLLBACK) entries from the migration
-  queue. Already-processed entries (MIGRATED, ROLLEDBACK, FAILED) are not affected.
+  ⚠ **DEPRECATED** — Use stackVendorMigrationQueueClean.
+
+  Removes all pending (TO_MIGRATE / TO_ROLLBACK) Terraform–OpenTofu entries from
+  the migration queue.
 }
 
 post {

@@ -1,0 +1,44 @@
+meta {
+  name: Get Feature Previews
+  type: graphql
+  seq: 1
+}
+
+docs {
+  Features the organization can opt in to before they are generally available, with the
+  organization's and the current user's settings.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query FeaturePreview {
+    featurePreview {
+      visible
+      organization {
+        enabled
+        canManage
+      }
+      personal {
+        enabled
+      }
+      features {
+        key
+        name
+        description
+        docsUrl
+        active
+        personalEnabled
+        unavailableReason
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {}
+}

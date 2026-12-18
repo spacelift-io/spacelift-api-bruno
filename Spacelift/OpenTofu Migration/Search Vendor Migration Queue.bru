@@ -1,0 +1,51 @@
+meta {
+  name: Search Vendor Migration Queue
+  type: graphql
+  seq: 7
+}
+
+docs {
+  Searches the vendor migrations from sourceVendor to targetVendor.
+  Each stack has one entry: its latest migration. A stack whose latest
+  migration is of another pair has no entry.
+  Supported pairs: the pairs of stackVendorMigrationQueueCreate.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query StackVendorMigrationQueueSearch($input: SearchInput!, $sourceVendor: StackVendor!, $targetVendor: StackVendor!) {
+    stackVendorMigrationQueueSearch(input: $input, sourceVendor: $sourceVendor, targetVendor: $targetVendor) {
+      edges {
+        node {
+          id
+          stack {
+            id
+            name
+          }
+          state
+          createdAt
+          updatedAt
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "input": {
+      "first": 50
+    },
+    "sourceVendor": "Terraform",
+    "targetVendor": "OpenTofu"
+  }
+}

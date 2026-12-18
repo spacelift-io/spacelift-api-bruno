@@ -1,0 +1,34 @@
+meta {
+  name: Set Personal Feature Preview Enabled
+  type: graphql
+  seq: 3
+}
+
+docs {
+  Opts the current user out of one feature preview, or back in. Refused where personal is null.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation FeaturePreviewSetPersonalFeatureEnabled($key: String!, $enabled: Boolean!) {
+    featurePreviewSetPersonalFeatureEnabled(key: $key, enabled: $enabled) {
+      features {
+        key
+        active
+        personalEnabled
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "key": "FEATURE_KEY_HERE",
+    "enabled": true
+  }
+}

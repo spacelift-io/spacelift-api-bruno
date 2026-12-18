@@ -28,7 +28,8 @@ const FOLDER_DOCS = {
 
   Account: `Read-only facts about your Spacelift account, needed when you configure
 things around it: the AWS account ID Spacelift assumes roles from, the default
-runner images, and the outgoing IP addresses to allowlist on your firewall.`,
+runner images, and the outgoing IP addresses to allowlist on your firewall —
+IPv4 addresses and IPv6 ranges are separate requests.`,
 
   "AI Integrations": `Connections to AI providers backing Spacelift's AI features. One request per
 lifecycle step: create, read, update, delete.`,
@@ -121,8 +122,21 @@ back with the stack itself.`,
 
   "External Integrations": `Third-party integrations registered against the account.`,
 
+  "Feature Previews": `Features you can try before they are generally available.
+
+**Get Feature Previews** lists them, with the organization's setting and yours.
+A preview is on for you only when the organization has opted in and you have not
+opted out. The two **Set Personal** requests opt you out of every preview, or of
+one by its \`key\`, and back in; they are refused for machine API keys, which have
+no personal settings.
+
+Opting the whole organization in or out is a root admin setting:
+**Advanced → Account Settings → Account Set Feature Previews Enabled**.`,
+
   Flows: `Spacelift Flows: projects, their running instances, and the role bindings that
-decide who may use them.`,
+decide who may use them.
+
+**Unlink Flows Integration** is in **Danger Zone**.`,
 
   "GPG Keys": `Keys used to sign and verify artifacts in the private module and provider
 registries.`,
@@ -153,15 +167,24 @@ exposes it to other accounts.`,
 consumers keep working while new ones are steered away. **Propose Local
 Workspace** tests uncommitted local changes before you push anything.`,
 
-  "OpenTofu Migration": `Tooling for moving stacks from Terraform to OpenTofu.
+  "OpenTofu Migration": `Tooling for moving stacks from one vendor to another in bulk — Terraform to
+OpenTofu, and the other pairs **Stacks → Migrate Vendor** supports.
 
-Work in order:
+The **Vendor Migration** requests are the current ones and take a
+\`sourceVendor\` and \`targetVendor\` pair. Work in order:
 
-1. **Check OpenTofu Features** and **Search Migratable Stacks** — see what can move
-2. **Migrate Stacks** — in **Danger Zone**, since it moves every stack it matches
-3. **Search Migration Queue** — follow progress
+1. **Check OpenTofu Features**, **Vendor Migration Counts** and **Search Vendor
+   Migration Eligible Stacks** — see what can move
+2. **Queue Vendor Migrations** — in **Danger Zone**, since it moves every stack it
+   matches
+3. **Search Vendor Migration Queue** — follow progress
 
-**Clean Migration Queue** empties the queue and is in **Danger Zone** too.`,
+**Clean Vendor Migration Queue** removes what is still queued and is in **Danger
+Zone** too.
+
+**Migration Counts**, **Search Migratable Stacks**, **Search Migration Queue**,
+**Migrate Stacks** and **Clean Migration Queue** are the older, OpenTofu-only
+versions. The last two, both in **Danger Zone**, are deprecated.`,
 
   "Origin Integration": `Settings for the built-in Origin (Cursor) integration. The read returns null
 when the Origin app is not installed on the account.
@@ -236,7 +259,7 @@ re-runs a failed one.
 
 Most requests here need both a stack ID and a run ID.
 
-**Delete Run Logs** is in **Danger Zone**.`,
+**Delete Run Logs** and **Trigger Destroy Run** are in **Danger Zone**.`,
 
   "Saved Filters": `Named, shareable filter sets for the list views in the Spacelift web UI.`,
 
@@ -477,13 +500,17 @@ Some destroy something outright:
 - **Saml Delete** — removes the SSO configuration
 - **Account Confirm Delete** — finishes deleting the account
 - **Delete Run Logs** — erases a run's logs before retention would
+- **Trigger Destroy Run** — destroys every resource a stack manages and disables the stack
 - **Revoke Personal API Key** — revokes a personal key for good; it can only be deleted after
+- **Unlink Flows Integration** — unlinks the account from its Flows organization
+- **Clean Vendor Migration Queue** — drops every queued migration of one vendor pair
 
 The rest overwrite account-wide settings with whatever is in the request body:
 
 - **Update GitLab Integration** — replaces the host every GitLab stack builds from
 - **Slack App Config Set** — replaces secrets Spacelift will not show you again
 - **Migrate Vendor For All Stacks** — moves every stack to another vendor
+- **Queue Vendor Migrations** — queues every stack a search matches for migration
 - **Billing Subscription Update Tier** — changes what you are charged
 - **Account Set Personal Api Keys Enabled** — can disable every personal key at once
 

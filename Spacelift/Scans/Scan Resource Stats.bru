@@ -1,0 +1,37 @@
+meta {
+  name: Scan Resource Stats
+  type: graphql
+  seq: 18
+}
+
+docs {
+  Resources found by the latest finished run of each scan the caller can read.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query ScanResourceStats {
+    scanResourceStats {
+      total
+      managed
+      unmanaged
+      ignored
+      bySubcategory {
+        subcategory
+        total
+        managed
+        unmanaged
+        ignored
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {}
+}

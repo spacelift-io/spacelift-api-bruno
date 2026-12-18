@@ -6,7 +6,9 @@ meta {
 
 docs {
   Migrate stack vendor configuration.
-  Supports bidirectional migration between Terraform stacks with 'terragrunt' label and native Terragrunt.
+  Supported migrations:
+  - Terraform -> Terragrunt (+ rollback - restores 'terragrunt' label)
+  - Terraform with OpenTofu workflow tool -> OpenTofu (+ rollback)
 }
 
 post {

@@ -1,0 +1,41 @@
+meta {
+  name: Trigger Destroy Run
+  type: graphql
+  seq: 37
+}
+
+docs {
+  Trigger a destroy run. It plans the destroy first, so plan policies can
+  pause it for review or deny it, then destroys the Stack's resources and
+  leaves the Stack disabled. It uses the commit currently tracked by the
+  Stack or, if the Stack is not yet tracking any commit, the HEAD of its
+  tracked branch.
+  Fails if the Stack is being deleted, is protected from deletion, has
+  dependents, has a destroy run not yet finished, manages no resources, or
+  uses a vendor that can't plan a destroy. On a busy Stack, the run queues
+  behind the runs already there.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation RunDestroyTrigger($stack: ID!) {
+    runDestroyTrigger(stack: $stack) {
+      id
+      state
+      type
+      createdAt
+      triggeredBy
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "stack": "{{?Stack ID}}"
+  }
+}
