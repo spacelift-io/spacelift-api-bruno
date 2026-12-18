@@ -6,8 +6,29 @@ changes to the Spacelift API itself, see the
 
 ## 2026-12-18
 
+- Deprecated **Danger Zone → Clean Migration Queue** (`openTofuMigrationQueueClean`) — Use stackVendorMigrationQueueClean.
+- Deprecated **Danger Zone → Migrate Stacks** (`openTofuMigrate`) — Use stackVendorMigrationQueueCreate.
+- Added **Account → List Outgoing IPv6 CIDRs** (`outgoingIPv6CIDRs`)
 - Added **Cloud Integrations → Azure → Confirm Azure Integration Consent** (`azureIntegrationConsentConfirm`)
 - Added **Cloud Integrations → Azure → Clear Azure Integration Consent** (`azureIntegrationConsentClear`)
+- Added **Feature Previews → Get Feature Previews** (`featurePreview`)
+- Added **Feature Previews → Set Personal Feature Previews Enabled** (`featurePreviewSetPersonalEnabled`)
+- Added **Feature Previews → Set Personal Feature Preview Enabled** (`featurePreviewSetPersonalFeatureEnabled`)
+- Added **OpenTofu Migration → Vendor Migration Counts** (`stackVendorMigrationCounts`)
+- Added **OpenTofu Migration → Search Vendor Migration Eligible Stacks** (`stackVendorMigrationEligibleStackSearch`)
+- Added **OpenTofu Migration → Search Vendor Migration Queue** (`stackVendorMigrationQueueSearch`)
+- Added **Scans → Get Scan Coverage** (`scanCoverage`)
+- Added **Scans → Generate Scan Coverage** (`scanCoverageGenerate`)
+- Added **Scans → Scan Resource Stats** (`scanResourceStats`)
+- Added **Advanced → Account Settings → Account Set Feature Previews Enabled** (`accountSetFeaturePreviewsEnabled`)
+- Added **Advanced → Billing → Billable Usage** (`billableUsage`)
+- Added **Advanced → Billing → Billable Limit** (`billableLimit`)
+- Added **Advanced → Search Suggestions → Stack Vendor Migration Eligible Stack Search Suggestions** (`stackVendorMigrationEligibleStackSearchSuggestions`)
+- Added **Advanced → Search Suggestions → Stack Vendor Migration Queue Search Suggestions** (`stackVendorMigrationQueueSearchSuggestions`)
+- Added **Danger Zone → Queue Vendor Migrations** (`stackVendorMigrationQueueCreate`)
+- Added **Danger Zone → Clean Vendor Migration Queue** (`stackVendorMigrationQueueClean`)
+- Added **Danger Zone → Unlink Flows Integration** (`flowsIntegrationUnlink`)
+- Added **Danger Zone → Trigger Destroy Run** (`runDestroyTrigger`)
 
 ## 2026-11-02
 

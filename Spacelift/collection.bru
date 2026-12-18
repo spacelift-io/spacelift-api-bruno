@@ -248,21 +248,18 @@ docs {
 
   **2026-12-18**
 
+  - ⚠ Danger Zone → Clean Migration Queue — Use stackVendorMigrationQueueClean.
+  - ⚠ Danger Zone → Migrate Stacks — Use stackVendorMigrationQueueCreate.
+  - ✚ Account → List Outgoing IPv6 CIDRs
   - ✚ Cloud Integrations → Azure → Confirm Azure Integration Consent
   - ✚ Cloud Integrations → Azure → Clear Azure Integration Consent
+  - ✚ Feature Previews → Get Feature Previews
+  - ✚ Feature Previews → Set Personal Feature Previews Enabled
+  - ✚ Feature Previews → Set Personal Feature Preview Enabled
+  - ✚ OpenTofu Migration → Vendor Migration Counts
+  - ✚ OpenTofu Migration → Search Vendor Migration Eligible Stacks
+  - ✚ OpenTofu Migration → Search Vendor Migration Queue
+  - ✚ Scans → Get Scan Coverage
 
-  **2026-11-02**
-
-  - ✖ Personal API Keys → Disable Personal API Key — moved to **Danger Zone** as **Revoke Personal API Key**, since the API now revokes the key for good
-  - ✖ Personal API Keys → Enable Personal API Key — removed from the Spacelift API; nothing turns a revoked key back on
-  - ✎ Flows → List Flows Projects — now returns each project's `roleBindings`, the ids **Get Project Role Binding** and **Delete Project Role Binding** take
-  - ✚ Flows → Get Project Role Binding
-  - ✚ Scans → Ignore Scan Resources
-  - ✚ Scans → Unignore Scan Resources
-  - ✚ Scans → Search Scan Run Resources
-  - ✚ Scans → Search Scan Ignored Resources
-  - ✚ Advanced → Slack → Is Gov Slack Available
-  - ✚ Danger Zone → Revoke Personal API Key — was Disable Personal API Key, in Personal API Keys; moved here, and guarded: sending it needs `CONFIRM_DESTRUCTIVE`
-
-  _… and 811 earlier changes — see the [full changelog](https://github.com/spacelift-io/spacelift-api-bruno/blob/main/CHANGELOG.md)._
+  _… and 832 earlier changes — see the [full changelog](https://github.com/spacelift-io/spacelift-api-bruno/blob/main/CHANGELOG.md)._
 }
