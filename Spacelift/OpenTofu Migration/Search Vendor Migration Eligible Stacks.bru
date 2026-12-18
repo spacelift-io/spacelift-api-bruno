@@ -1,0 +1,44 @@
+meta {
+  name: Search Vendor Migration Eligible Stacks
+  type: graphql
+  seq: 6
+}
+
+docs {
+  Searches the stacks that stackVendorMigrationQueueCreate queues for the
+  same pair and the same filter. The query queues nothing.
+  Supported pairs: the pairs of stackVendorMigrationQueueCreate.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query StackVendorMigrationEligibleStackSearch($input: SearchInput!, $sourceVendor: StackVendor!, $targetVendor: StackVendor!) {
+    stackVendorMigrationEligibleStackSearch(input: $input, sourceVendor: $sourceVendor, targetVendor: $targetVendor) {
+      edges {
+        node {
+          id
+          name
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "input": {
+      "first": 50
+    },
+    "sourceVendor": "Terraform",
+    "targetVendor": "OpenTofu"
+  }
+}

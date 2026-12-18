@@ -1,0 +1,31 @@
+meta {
+  name: Clean Vendor Migration Queue
+  type: graphql
+  seq: 35
+}
+
+docs {
+  Removes the queued vendor migrations from sourceVendor to targetVendor of
+  the stacks that the caller can write. Finished migrations are not affected.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation StackVendorMigrationQueueClean($sourceVendor: StackVendor!, $targetVendor: StackVendor!) {
+    stackVendorMigrationQueueClean(sourceVendor: $sourceVendor, targetVendor: $targetVendor) {
+      removed
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "sourceVendor": "Terraform",
+    "targetVendor": "OpenTofu"
+  }
+}

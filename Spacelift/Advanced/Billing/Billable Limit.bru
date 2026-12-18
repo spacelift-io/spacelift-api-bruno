@@ -1,0 +1,44 @@
+meta {
+  name: Billable Limit
+  type: graphql
+  seq: 16
+}
+
+docs {
+  ℹ **ADVANCED** — Subscription and billing management, normally handled through Spacelift sales.
+
+  Cap state of the requested billable products in one billing period,
+  without daily data: one result per product, in request order. `products`
+  must not be empty. `cyclesAgo` works as in `billableUsage`. Returns
+  stubbed data that is the same for every `cyclesAgo`, and an error unless
+  the v6-billable-usage-api feature flag is on.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query BillableLimit($products: [BillableProduct!]!, $cyclesAgo: Int) {
+    billableLimit(products: $products, cyclesAgo: $cyclesAgo) {
+      product
+      overLimitBehavior
+      limit
+      used
+      limitReached
+      blocked
+      resetsAt
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "products": [
+      "DEPLOY_MINUTES"
+    ],
+    "cyclesAgo": 0
+  }
+}

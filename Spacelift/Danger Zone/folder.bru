@@ -15,12 +15,15 @@ docs {
   - **Account Confirm Delete** — finishes deleting the account
   - **Delete Run Logs** — erases a run's logs before retention would
   - **Revoke Personal API Key** — revokes a personal key for good; it can only be deleted after
+  - **Unlink Flows Integration** — unlinks the account from its Flows organization
+  - **Clean Vendor Migration Queue** — drops every queued vendor migration
 
   The rest overwrite account-wide settings with whatever is in the request body:
 
   - **Update GitLab Integration** — replaces the host every GitLab stack builds from
   - **Slack App Config Set** — replaces secrets Spacelift will not show you again
   - **Migrate Vendor For All Stacks** — moves every stack to another vendor
+  - **Queue Vendor Migrations** — queues every stack a search matches for migration
   - **Billing Subscription Update Tier** — changes what you are charged
   - **Account Set Personal Api Keys Enabled** — can disable every personal key at once
 

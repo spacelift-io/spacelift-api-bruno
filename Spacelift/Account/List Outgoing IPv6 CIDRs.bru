@@ -1,0 +1,21 @@
+meta {
+  name: List Outgoing IPv6 CIDRs
+  type: graphql
+  seq: 5
+}
+
+docs {
+  List of IPv6 ranges (in CIDR notation) Spacelift's outgoing traffic originates from.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query OutgoingIPv6CIDRs {
+    outgoingIPv6CIDRs
+  }
+}

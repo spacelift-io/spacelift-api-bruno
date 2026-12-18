@@ -1,0 +1,35 @@
+meta {
+  name: Account Set Feature Previews Enabled
+  type: graphql
+  seq: 44
+}
+
+docs {
+  ℹ **ADVANCED** — Account-wide administrative setting.
+
+  Opts the organization in to feature previews, or out of them. Root admins only.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation AccountSetFeaturePreviewsEnabled($enabled: Boolean!) {
+    accountSetFeaturePreviewsEnabled(enabled: $enabled) {
+      visible
+      organization {
+        enabled
+        canManage
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "enabled": false
+  }
+}

@@ -3,13 +3,22 @@ meta {
 }
 
 docs {
-  Tooling for moving stacks from Terraform to OpenTofu.
+  Tooling for moving stacks from one vendor to another in bulk — Terraform to
+  OpenTofu, and the other pairs **Stacks → Migrate Vendor** supports.
 
-  Work in order:
+  The **Vendor Migration** requests are the current ones and take a
+  `sourceVendor` and `targetVendor` pair. Work in order:
 
-  1. **Check OpenTofu Features** and **Search Migratable Stacks** — see what can move
-  2. **Migrate Stacks** — in **Danger Zone**, since it moves every stack it matches
-  3. **Search Migration Queue** — follow progress
+  1. **Check OpenTofu Features**, **Vendor Migration Counts** and **Search Vendor
+     Migration Eligible Stacks** — see what can move
+  2. **Queue Vendor Migrations** — in **Danger Zone**, since it moves every stack it
+     matches
+  3. **Search Vendor Migration Queue** — follow progress
 
-  **Clean Migration Queue** empties the queue and is in **Danger Zone** too.
+  **Clean Vendor Migration Queue** removes what is still queued and is in **Danger
+  Zone** too.
+
+  **Migration Counts**, **Search Migratable Stacks**, **Search Migration Queue**,
+  **Migrate Stacks** and **Clean Migration Queue** are the older, OpenTofu-only
+  versions. The last two, both in **Danger Zone**, are deprecated.
 }

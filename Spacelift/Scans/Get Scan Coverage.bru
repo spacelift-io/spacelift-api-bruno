@@ -1,0 +1,42 @@
+meta {
+  name: Get Scan Coverage
+  type: graphql
+  seq: 16
+}
+
+docs {
+  How many of the account's managed resources scans recognize for a provider, and
+  what would recognize more. Account admins only.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query ScanCoverage($provider: ScanProvider!) {
+    scanCoverage(provider: $provider) {
+      provider
+      generating
+      lastGenerationFailed
+      generatedAt
+      generationAvailableAt
+      report {
+        scannerProviderVersion
+        totalResources
+        totalProviderResources
+        recognizedResources
+        coveredResources
+        notCoveredResources
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "provider": "AWS"
+  }
+}

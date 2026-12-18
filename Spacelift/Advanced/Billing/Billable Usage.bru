@@ -1,0 +1,54 @@
+meta {
+  name: Billable Usage
+  type: graphql
+  seq: 15
+}
+
+docs {
+  ℹ **ADVANCED** — Subscription and billing management, normally handled through Spacelift sales.
+
+  Usage of the requested billable products in one billing period: one
+  result per product, in request order. `products` must not be empty.
+  `cyclesAgo` selects the period the same way as in `workerUsage`: null or
+  0 is the current period, 1 is the most recent completed one. Returns
+  stubbed data that is the same for every `cyclesAgo`, and an error unless
+  the v6-billable-usage-api feature flag is on.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query BillableUsage($products: [BillableProduct!]!, $cyclesAgo: Int) {
+    billableUsage(products: $products, cyclesAgo: $cyclesAgo) {
+      product
+      period {
+        start
+        end
+      }
+      used
+      baseAllowance
+      extraAllowance
+      overLimitBehavior
+      overageUnitPrice
+      overageCost
+      crossedThreshold
+      daily {
+        day
+        value
+      }
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "products": [
+      "DEPLOY_MINUTES"
+    ],
+    "cyclesAgo": 0
+  }
+}
