@@ -15,6 +15,15 @@ docs {
 
   Stacks that are not eligible for the pair, that are already queued, or that
   a blueprint deployment manages, are skipped.
+
+  <!-- notes: hand-written, preserved by sync-docs -->
+
+  Send the same `input`, `sourceVendor` and `targetVendor` to
+  **OpenTofu Migration → Search Vendor Migration Eligible Stacks** first: it
+  lists exactly the stacks this request would queue, and queues nothing.
+
+  The API refuses an `input` with neither `predicates` nor `fullTextSearch`, so
+  replace `STACK_SEARCH_HERE` with the search that picks your stacks.
 }
 
 post {
@@ -34,7 +43,8 @@ body:graphql {
 body:graphql:vars {
   {
     "input": {
-      "first": 50
+      "first": 50,
+      "fullTextSearch": "STACK_SEARCH_HERE"
     },
     "sourceVendor": "Terraform",
     "targetVendor": "OpenTofu",

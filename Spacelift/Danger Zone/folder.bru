@@ -14,9 +14,10 @@ docs {
   - **Saml Delete** — removes the SSO configuration
   - **Account Confirm Delete** — finishes deleting the account
   - **Delete Run Logs** — erases a run's logs before retention would
+  - **Trigger Destroy Run** — destroys every resource a stack manages and disables the stack
   - **Revoke Personal API Key** — revokes a personal key for good; it can only be deleted after
   - **Unlink Flows Integration** — unlinks the account from its Flows organization
-  - **Clean Vendor Migration Queue** — drops every queued vendor migration
+  - **Clean Vendor Migration Queue** — drops every queued migration of one vendor pair
 
   The rest overwrite account-wide settings with whatever is in the request body:
 

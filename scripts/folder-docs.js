@@ -257,13 +257,9 @@ Three requests end a run, at different stages:
 **Review Run** records an approval decision on a policy-gated run; **Retry Run**
 re-runs a failed one.
 
-**Trigger Destroy Run** destroys every resource the stack manages and leaves the
-stack disabled. It asks for the stack ID when sent, and nothing in this collection
-recreates what it destroys.
-
 Most requests here need both a stack ID and a run ID.
 
-**Delete Run Logs** is in **Danger Zone**.`,
+**Delete Run Logs** and **Trigger Destroy Run** are in **Danger Zone**.`,
 
   "Saved Filters": `Named, shareable filter sets for the list views in the Spacelift web UI.`,
 
@@ -504,9 +500,10 @@ Some destroy something outright:
 - **Saml Delete** — removes the SSO configuration
 - **Account Confirm Delete** — finishes deleting the account
 - **Delete Run Logs** — erases a run's logs before retention would
+- **Trigger Destroy Run** — destroys every resource a stack manages and disables the stack
 - **Revoke Personal API Key** — revokes a personal key for good; it can only be deleted after
 - **Unlink Flows Integration** — unlinks the account from its Flows organization
-- **Clean Vendor Migration Queue** — drops every queued vendor migration
+- **Clean Vendor Migration Queue** — drops every queued migration of one vendor pair
 
 The rest overwrite account-wide settings with whatever is in the request body:
 
