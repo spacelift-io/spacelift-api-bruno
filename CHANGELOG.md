@@ -4,6 +4,11 @@ Every request added, corrected, deprecated or removed in this collection. For
 changes to the Spacelift API itself, see the
 [Spacelift changelog](https://docs.spacelift.io/product/changelog).
 
+## 2026-12-18
+
+- Added **Cloud Integrations → Azure → Confirm Azure Integration Consent** (`azureIntegrationConsentConfirm`)
+- Added **Cloud Integrations → Azure → Clear Azure Integration Consent** (`azureIntegrationConsentClear`)
+
 ## 2026-11-02
 
 - Removed **Personal API Keys → Disable Personal API Key** (`personalApiKeyDisable`) — moved to **Danger Zone** as **Revoke Personal API Key**, since the API now revokes the key for good
