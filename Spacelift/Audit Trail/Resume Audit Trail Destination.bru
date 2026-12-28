@@ -1,0 +1,39 @@
+meta {
+  name: Resume Audit Trail Destination
+  type: graphql
+  seq: 8
+}
+
+docs {
+  Resume a paused audit trail destination. A destination that Spacelift
+  paused gets the audit events that it missed and then the later ones. One
+  that was paused with auditTrailDestinationPause starts at the next audit
+  event. The endpoint is not tested before the destination is resumed.
+  Resuming an active destination changes nothing.
+
+  <!-- notes: hand-written, preserved by sync-docs -->
+  The destination ID comes from **List Audit Trail Destinations**.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation ResumeAuditTrailDestination($id: ID!) {
+    auditTrailDestinationResume(id: $id) {
+      id
+      state
+      pauseReason
+      stateChangedAt
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "id": "AUDIT_TRAIL_DESTINATION_ID_HERE"
+  }
+}

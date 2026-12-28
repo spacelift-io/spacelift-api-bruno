@@ -1,0 +1,39 @@
+meta {
+  name: Pause Audit Trail Destination
+  type: graphql
+  seq: 7
+}
+
+docs {
+  Pause an audit trail destination. A batch of audit events that is already
+  on its way can still arrive after the pause. A destination paused with
+  this mutation never gets the audit events that it missed, also when
+  Spacelift had paused it before. Pausing a destination that this mutation
+  paused already changes nothing.
+
+  <!-- notes: hand-written, preserved by sync-docs -->
+  The destination ID comes from **List Audit Trail Destinations**.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation PauseAuditTrailDestination($id: ID!) {
+    auditTrailDestinationPause(id: $id) {
+      id
+      state
+      pauseReason
+      stateChangedAt
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "id": "AUDIT_TRAIL_DESTINATION_ID_HERE"
+  }
+}

@@ -1,0 +1,31 @@
+meta {
+  name: List Blob Storage Folders
+  type: graphql
+  seq: 5
+}
+
+docs {
+  Suggest immediate folders relative to the integration base URI. Results may be incomplete.
+
+  <!-- notes: hand-written, preserved by sync-docs -->
+  `vcsIntegrationID` takes the blob storage integration ID, the one **Get Blob Storage Integration** shows. Leave `prefix` empty to list the top level.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query ListBlobStorageFolders($vcsIntegrationID: ID!, $prefix: String) {
+    blobStorageFolders(vcsIntegrationID: $vcsIntegrationID, prefix: $prefix)
+  }
+}
+
+body:graphql:vars {
+  {
+    "vcsIntegrationID": "BLOB_STORAGE_INTEGRATION_ID_HERE",
+    "prefix": ""
+  }
+}

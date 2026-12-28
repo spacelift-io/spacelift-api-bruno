@@ -1,0 +1,37 @@
+meta {
+  name: List Audit Trail Destinations
+  type: graphql
+  seq: 4
+}
+
+docs {
+  List the audit trail destinations of the account, the oldest first.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  {
+    auditTrailDestinations {
+      id
+      endpoint
+      protocol
+      headerNames
+      batchSize
+      state
+      pauseReason
+      pauseError {
+        httpStatus
+        message
+        occurredAt
+      }
+      stateChangedAt
+      createdAt
+      lastDeliveredAt
+    }
+  }
+}

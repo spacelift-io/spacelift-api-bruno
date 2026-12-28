@@ -1,0 +1,30 @@
+meta {
+  name: Delete Audit Trail Destination
+  type: graphql
+  seq: 9
+}
+
+docs {
+  Delete an audit trail destination and return its ID.
+
+  <!-- notes: hand-written, preserved by sync-docs -->
+  The destination ID comes from **List Audit Trail Destinations**. Its header values cannot be read back, so recreating it needs them from wherever you keep them.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation DeleteAuditTrailDestination($id: ID!) {
+    auditTrailDestinationDelete(id: $id)
+  }
+}
+
+body:graphql:vars {
+  {
+    "id": "{{?Audit Trail Destination ID}}"
+  }
+}
