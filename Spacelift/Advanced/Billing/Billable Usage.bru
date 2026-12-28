@@ -10,9 +10,13 @@ docs {
   Usage of the requested billable products in one billing period: one
   result per product, in request order. `products` must not be empty.
   `cyclesAgo` selects the period the same way as in `workerUsage`: null or
-  0 is the current period, 1 is the most recent completed one. Returns
-  stubbed data that is the same for every `cyclesAgo`, and an error unless
-  the v6-billable-usage-api feature flag is on.
+  0 is the current period, 1 is the most recent completed one, and valid
+  values range from 0 through 5. Returns an error unless the
+  v6-billable-usage-api feature flag is on. With the usage-service feature
+  flag off, returns stubbed data that is the same for every `cyclesAgo`.
+  With it on, the period, `used`, the allowances and the daily data come
+  from the usage service for the selected period. The contract terms and
+  the overage stay stubbed.
 }
 
 post {

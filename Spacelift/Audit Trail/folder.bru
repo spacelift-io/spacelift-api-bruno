@@ -3,10 +3,18 @@ meta {
 }
 
 docs {
-  The account's audit log, and the webhook Spacelift delivers audit entries to.
+  The account's audit log, and where Spacelift delivers audit entries.
 
-  **Search Audit Trail Entries** is the read path. The rest configure delivery —
-  set the webhook, then add any headers your receiver needs to authenticate it.
+  **Search Audit Trail Entries** is the read path. Delivery goes two ways:
 
-  The webhook delete and both header requests are in **Danger Zone**.
+  - **The webhook** — one per account. Set it, then add any headers your receiver
+    needs to authenticate it.
+  - **Destinations** — OTLP logs endpoints, as many as you need. **Create Audit
+    Trail Destination** saves one only when its endpoint accepts a test event.
+    **List Audit Trail Destinations** gives the IDs the other requests take.
+    Pausing one with **Pause Audit Trail Destination** means it never gets the
+    events sent while it was paused, even after **Resume Audit Trail Destination**.
+
+  The webhook delete, both webhook header requests and **Update Audit Trail
+  Destination** are in **Danger Zone**.
 }

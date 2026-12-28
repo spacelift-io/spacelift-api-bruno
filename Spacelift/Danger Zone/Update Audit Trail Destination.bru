@@ -1,0 +1,61 @@
+meta {
+  name: Update Audit Trail Destination
+  type: graphql
+  seq: 38
+}
+
+docs {
+  Update an audit trail destination. A change of the endpoint or the headers
+  is saved only when the endpoint accepts a test event.
+
+  <!-- notes: hand-written, preserved by sync-docs -->
+  The destination ID comes from **Audit Trail → List Audit Trail Destinations**.
+
+  Header values are never returned, so a header replaced through `setHeaders` cannot be read back. Send only the fields you mean to change; null fields keep their value. Moving the endpoint to another scheme, host or port needs every kept header in `setHeaders` again.
+}
+
+post {
+  url: {{SPACELIFT_ENDPOINT}}
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  mutation UpdateAuditTrailDestination($id: ID!, $input: AuditTrailDestinationUpdateInput!) {
+    auditTrailDestinationUpdate(id: $id, input: $input) {
+      id
+      endpoint
+      protocol
+      headerNames
+      batchSize
+      state
+      pauseReason
+      pauseError {
+        httpStatus
+        message
+        occurredAt
+      }
+      stateChangedAt
+      createdAt
+      lastDeliveredAt
+    }
+  }
+}
+
+body:graphql:vars {
+  {
+    "id": "AUDIT_TRAIL_DESTINATION_ID_HERE",
+    "input": {
+      "setHeaders": {
+        "entries": [
+          {
+            "key": "Authorization",
+            "value": "Bearer LOG_PLATFORM_KEY_HERE"
+          }
+        ]
+      },
+      "removeHeaderNames": [],
+      "batchSize": 100
+    }
+  }
+}

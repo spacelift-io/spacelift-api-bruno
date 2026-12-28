@@ -46,12 +46,20 @@ which will break anything still using it.
 A key starts with no permissions. Grant them under
 **Roles → API Key Role Bindings**.`,
 
-  "Audit Trail": `The account's audit log, and the webhook Spacelift delivers audit entries to.
+  "Audit Trail": `The account's audit log, and where Spacelift delivers audit entries.
 
-**Search Audit Trail Entries** is the read path. The rest configure delivery —
-set the webhook, then add any headers your receiver needs to authenticate it.
+**Search Audit Trail Entries** is the read path. Delivery goes two ways:
 
-The webhook delete and both header requests are in **Danger Zone**.`,
+- **The webhook** — one per account. Set it, then add any headers your receiver
+  needs to authenticate it.
+- **Destinations** — OTLP logs endpoints, as many as you need. **Create Audit
+  Trail Destination** saves one only when its endpoint accepts a test event.
+  **List Audit Trail Destinations** gives the IDs the other requests take.
+  Pausing one with **Pause Audit Trail Destination** means it never gets the
+  events sent while it was paused, even after **Resume Audit Trail Destination**.
+
+The webhook delete, both webhook header requests and **Update Audit Trail
+Destination** are in **Danger Zone**.`,
 
   Auth: `Getting a token by hand.
 
@@ -63,6 +71,9 @@ Use **Get Token** when you want a token to use elsewhere — in curl, a script, 
 
   "Blob Storage": `Integration that keeps large run artifacts in your own object storage rather
 than Spacelift's.
+
+**List Blob Storage Folders** suggests the folders directly under the
+integration's base URI, or under \`prefix\` within it. Results may be incomplete.
 
 **Update Blob Storage Integration** is in **Danger Zone**.`,
 
@@ -509,6 +520,7 @@ The rest overwrite account-wide settings with whatever is in the request body:
 
 - **Update GitLab Integration** — replaces the host every GitLab stack builds from
 - **Slack App Config Set** — replaces secrets Spacelift will not show you again
+- **Update Audit Trail Destination** — replaces header values Spacelift will not show you again
 - **Migrate Vendor For All Stacks** — moves every stack to another vendor
 - **Queue Vendor Migrations** — queues every stack a search matches for migration
 - **Billing Subscription Update Tier** — changes what you are charged
